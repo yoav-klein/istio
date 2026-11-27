@@ -1,16 +1,19 @@
 apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService
 metadata:
-  name: httpbin
+  name: httpbin-internal
   namespace: migration-demo
 spec:
   hosts:
-  - "httpbin.example.com"
-  gateways:
-  - httpbin-gateway
+  - httpbin
   http:
-  - route:
+  - match:
+    - uri:
+        prefix: /batata
+    rewrite:
+      uri: /delay/2
+    route:
     - destination:
         port:
-          number: 8000
+          number: 80
         host: httpbin
