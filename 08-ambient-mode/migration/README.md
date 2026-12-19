@@ -12,8 +12,6 @@ We start with:
 ## Test
 
 
-
-
 We want to move to ambient mode:
 1. Install the ambient components
 2. Create a waypoint deployment

@@ -10,14 +10,14 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: Gateway
 metadata:
-  name: my-alb-gateway
+  name: istio-ingress-old
   namespace: istio-system
 spec:
   gatewayClassName: aws-alb-gateway-class
   infrastructure:
     parametersRef:
       kind: LoadBalancerConfiguration
-      name: lb-config
+      name: istio-ingress-old
       group: gateway.k8s.aws
   listeners:
     - name: http
@@ -31,21 +31,22 @@ spec:
 apiVersion: gateway.k8s.aws/v1
 kind: LoadBalancerConfiguration
 metadata:
-  name: lb-config
+  name: istio-ingress-old
   namespace: istio-system
 spec:
   scheme: internet-facing
+  loadBalancerName: istio-ingress-old
 ---
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: HTTPRoute
 metadata:
-  name: my-http-app-route
+  name: istio-ingress-old
   namespace: istio-system
 spec:
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: my-alb-gateway
+      name: istio-ingress-old
       sectionName: http
   rules:
     - backendRefs:
