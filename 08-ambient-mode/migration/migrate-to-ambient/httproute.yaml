@@ -10,7 +10,16 @@ spec:
   - namespace: istio-ingress
     name: gateway
   rules:
-  - backendRefs:
+  - matches:
+    - path:
+        value: "/batata"
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplaceFullPath
+          replaceFullPath: "/delay/2"
+    backendRefs:
     - name: httpbin
       port: 80
 
